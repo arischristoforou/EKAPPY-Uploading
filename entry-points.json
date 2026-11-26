@@ -8,13 +8,11 @@
       "input": {
         "type": "object",
         "properties": {
-          "in_OrchestratorQueueName": {
-            "type": "string",
+          "Tesseract_OCR_Scale_Parameter": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308,
             "description": "Allows the Orchestrator queue name to be passed as an argument, instead of only being defined in the configuration file."
-          },
-          "in_OrchestratorQueueFolder": {
-            "type": "string",
-            "description": "Allows the Orchestrator folder name where the queue is created to be passed as an argument, instead of only being defined in the configuration file."
           }
         },
         "required": []

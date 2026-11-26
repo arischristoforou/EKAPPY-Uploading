@@ -1,0 +1,1 @@
+When a the document id has not been found in the EKAPYY's pending list, then a screenshot is taken and saved to ID_NotFoundInTable folder.

@@ -1,0 +1,11 @@
+﻿Date-> 24/9/2026
+1. Issue
+   a. Description
+       In the folder "\\storage\koinos\ΦΑΡΜΑΚΕΙΟ\ΕΚΑΠΥ Δελτία Παραγγελίας\ΕΚΑΠΥ προς Ανέβασμα" a system file was created on 23/9/2026, the Thumbs.db. During the execution of the "Load the DataTable" workflow, Thumbs.db was wrongly loaded in the datatable.
+   b. Solution
+      In the workflow "Load the DataTable", at the activity For Each File, the property Filter has been enabled only for pdf files. At the same time the Thumbs.db file has been deleted. So, the current released version is running properly. 
+   c. Identifying the issue
+      In File Explorer, enable both:
+        i. View → Show → Hidden items
+       ii. Folder Options → View → uncheck Hide protected operating system files (Recommended), then confirm the warning.
+	  Then the Thumbs.db appears in Explorer's window

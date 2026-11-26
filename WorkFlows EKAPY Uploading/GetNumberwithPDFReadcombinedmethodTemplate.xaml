@@ -44,6 +44,9 @@
       <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.PDF</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -96,95 +99,171 @@
       <AssemblyReference>UiPath.Vision.Core</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
       <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.PDF</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="This workflow looks for a specific string (in_Pattern) in a PDF file (in_FileName). In case the string is found, then  returns a part (out_PDFText) of the total characters which are contained in a pdf file and the out_PatternFound is set to true. In case the specific string is not found, the out_PatternFound is set to false.&#xA;&#xA;Prerequisite is the loading of the UiPath.PDF.Activities package.&#xA;This workflow implements two methods. The fast one (by using the activity Read PDF Text) and the slow one (by using the activity Read PDF with ocr)&#xA;If the fast one is not working then it uses the second one. In case that both methods are not working then an appropriate log message is produced.&#xA;&#xA;Notices:&#xA;   1. In case of &quot;Πρακτικό Παραλαβής&quot;, the Order Number is mentioned twice in the document. Sometimes the first Order Number was correctly detected but not the second. This case was leaded to a faulty Order Number. For this reason the PDFText was limited to the first 350 characters (in that way the second detected Order Number is excluded from the text). In the future is has to be decided whether the number of the characters shall be set to a variable.&#xA;&#xA;   2. In the current implementation the order number has the form &quot;0123-XXXXX&quot;, where the XXXXX is a number. A specific check is performed in order to secure the correct format of the order number (see the .&#xA;&#xA;Troubleshooting:&#xA;   1. The order number is not exctracted &#xA;       i. Try to reconfigure the activity Read PDF with OCR or/and the parameters of Tesseract OCR. It has been tested that the result was better as much as the parameter &quot;scale&quot; was increased. Another critical issue has to do with the &quot;Language&quot; parameter. Because in the current implementation, the order number it's a number, no problem was experienced. But we noticed that the quality of the OCR regognition was very poor concerning a greek text. So, in case in_Pattern is not a number, then the &quot;Language&quot; parameter has to be investigated in depth. &#xA;     Update 4/2/2026. Due to an issue, the  &quot;Language&quot; parameter was set to 'el'. The outcome was better than expected according to the previous paragraph. Also when the &quot;Profile&quot; parameter was set to 'scan', the outcome was more accurate. Those improvments allowed the reduction to '2' of the 'scale' parameter. Keep in mind that as smaller as the 'scale' parameter is set, as shorter is the time needed to get a result from the OCR engine. A special folder has been created in Documentation in order to keep record of the developer debugging.&#xA;&#xA;      ii. Increase the dpi of the scanner (if possible)" sap:VirtualizedContainerService.HintSize="722,2864.8" sap2010:WorkflowViewState.IdRef="Sequence_5">
+  <Sequence sap2010:Annotation.AnnotationText="This workflow looks for a specific string (in_Pattern, for instance for the Chania General Hospital is &quot;123-&quot;) in a PDF file (in_FileName). In case the string is found, then  returns a part (out_PDFText) of the total characters which are contained in a pdf file and the out_PatternFound is set to true. In case the specific string is not found, the out_PatternFound is set to false. &#xD;&#xA;The length of out_PDFText is hardcoded to 350. This number is selected because an issue has been experience in case of document type &quot;Πρωτόκολο Παραλαβής&quot; where the pattern is repeated and could lead to wrong result.&#xA;&#xA;Prerequisite is the loading of the UiPath.PDF.Activities package.&#xA;This workflow implements two methods. The fast one (by using the activity Read PDF Text) and the slow one (by using the activity Read PDF with ocr)&#xA;If the fast one is not working then it uses the second one. In case that both methods are not working then an appropriate log message is produced.&#xA;&#xA;Notices:&#xA;   1. In case of &quot;Πρακτικό Παραλαβής&quot;, the Order Number is mentioned twice in the document. Sometimes the first Order Number was correctly detected but not the second. This case was leaded to a faulty Order Number. For this reason the PDFText was limited to the first 350 characters (in that way the second detected Order Number is excluded from the text). In the future is has to be decided whether the number of the characters shall be set to a variable.&#xA;&#xA;   2. In the current implementation the order number has the form &quot;0123-XXXXX&quot;, where the XXXXX is a number. A specific check is performed in order to secure the correct format of the order number (see the .&#xA;&#xA;Troubleshooting:&#xA;   1. The order number is not exctracted &#xA;       i. Try to reconfigure the activity Read PDF with OCR or/and the parameters of Tesseract OCR. It has been tested that the result was better as much as the parameter &quot;scale&quot; was increased. Another critical issue has to do with the &quot;Language&quot; parameter. Because in the current implementation, the order number it's a number, no problem was experienced. But we noticed that the quality of the OCR regognition was very poor concerning a greek text. So, in case in_Pattern is not a number, then the &quot;Language&quot; parameter has to be investigated in depth. &#xA;     Update 4/2/2026. Due to an issue, the  &quot;Language&quot; parameter was set to 'el'. The outcome was better than expected according to the previous paragraph. Also when the &quot;Profile&quot; parameter was set to 'scan', the outcome was more accurate. Those improvments allowed the reduction to '2' of the 'scale' parameter. Keep in mind that as smaller as the 'scale' parameter is set, as shorter is the time needed to get a result from the OCR engine. A special folder has been created in Documentation in order to keep record of the developer debugging.&#xA;&#xA;      ii. Increase the dpi of the scanner (if possible)" sap:VirtualizedContainerService.HintSize="850,3188.8" sap2010:WorkflowViewState.IdRef="Sequence_5">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="MinNumberOfCharactersInPDF" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:ReadPDFText PreserveFormatting="{x:Null}" DisplayName="Read PDF Text" FileName="[in_FileName]" sap:VirtualizedContainerService.HintSize="451.2,115.2" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" Range="All" Text="[out_PDFText]" />
-    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Trace" Message="[out_PDFText]" />
-    <Assign DisplayName="Keep the first 350 characters of the string" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:ReadPDFText PreserveFormatting="{x:Null}" DisplayName="Read PDF Text" FileName="[in_FileName]" sap:VirtualizedContainerService.HintSize="486.4,115.2" sap2010:WorkflowViewState.IdRef="ReadPDFText_1" Range="All" Text="[out_PDFText]" />
+    <ui:LogMessage DisplayName="Log Message - Show the captured text of PDF file" sap:VirtualizedContainerService.HintSize="486.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Trace" Message="[out_PDFText]" />
+    <Assign sap2010:Annotation.AnnotationText="An issue has been experience in case of document type &quot;Πρωτόκολο Παραλαβής&quot; where the pattern is repeated and could lead to wrong result. So it was decided to keep a part of the total captured text in order to avoid the issue. The first 350 characters are kept." DisplayName="Assign - HardCoded the number of characters in PDF file" sap:VirtualizedContainerService.HintSize="486.4,284.8" sap2010:WorkflowViewState.IdRef="Assign_8">
       <Assign.To>
-        <OutArgument x:TypeArguments="x:String">[out_PDFText]</OutArgument>
+        <OutArgument x:TypeArguments="x:Int32">[MinNumberOfCharactersInPDF]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String">[out_PDFText.Substring(1,350)]</InArgument>
+        <InArgument x:TypeArguments="x:Int32">350</InArgument>
       </Assign.Value>
-    </Assign>
-    <ui:LogMessage DisplayName="Log Message - Initial Detection" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Trace" Message="[&quot;The initial detection, from Read PDF activity, is &quot; + Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5)]" />
-    <ui:IsMatch BuilderPattern="123-" DisplayName="Is Match" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="IsMatch_1" Input="[out_PDFText]" IsBuilderTabModified="True" Model="[{&quot;Index&quot;:0,&quot;OperationID&quot;:&quot;LIT&quot;,&quot;OperationName&quot;:&quot;Literal&quot;,&quot;OperationValue&quot;:&quot;123-&quot;,&quot;QuantifierFirstValue&quot;:&quot;1&quot;,&quot;QuantifierID&quot;:&quot;EXT&quot;,&quot;QuantifierName&quot;:&quot;Exactly&quot;,&quot;QuantifierSecondValue&quot;:null}]" Pattern="[in_Pattern]" RegexOption="ExplicitCapture" Result="[out_patternFound]" />
-    <ui:LogMessage DisplayName="Log Message - Test Purpose - To be remove in Juin of 2026" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Warn" Message="[Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5).replace(“.”,””) + &quot;   &quot; + Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5).replace(“,”,””)]" />
-    <If sap2010:Annotation.AnnotationText="This check has been added in order to improve the detection failures. Check the document Read PDF History Failures.docx in the project folder Documentation\Developer Debugging for details." Condition="[Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5).replace(“.”,””).Length &lt;&gt; 5 or Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5).replace(“,”,””).Length &lt;&gt; 5 Or IsNumeric(Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5)) = False]" DisplayName="If - Checks that the order number consists by digits only" sap:VirtualizedContainerService.HintSize="451.2,514.4" sap2010:WorkflowViewState.IdRef="If_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <If sap2010:Annotation.AnnotationText="This check has been added in order to solve the issue number 1" Condition="[out_PDFText.Length &gt; MinNumberOfCharactersInPDF]" DisplayName="If - Check the character length of the PDF text" sap:VirtualizedContainerService.HintSize="486.4,2513.6" sap2010:WorkflowViewState.IdRef="If_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484.8,2049.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Keep the first NumberOfCharactersInPDF characters of the string" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[out_PDFText]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[out_PDFText.Substring(1, MinNumberOfCharactersInPDF)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log Message - Initial Detection" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Trace" Message="[&quot;The initial detection, from Read PDF activity, is &quot; + Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5)]" />
+          <If sap2010:Annotation.AnnotationText="This check has been added in order to improve the detection failures. Check the document Read PDF History Failures.docx in the project folder Documentation\Developer Debugging for details." Condition="[Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5).replace(“.”,””).Length &lt;&gt; 5 or Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5).replace(“,”,””).Length &lt;&gt; 5 Or IsNumeric(Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5)) = False]" DisplayName="If - Checks that the order number consists by digits only" sap:VirtualizedContainerService.HintSize="451.2,134.4" sap2010:WorkflowViewState.IdRef="If_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_5">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[out_PatternFound]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
+          </If>
+          <ui:IsMatch BuilderPattern="123-" DisplayName="Is Match" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="IsMatch_3" Input="[out_PDFText]" IsBuilderTabModified="True" Model="[{&quot;Index&quot;:0,&quot;OperationID&quot;:&quot;LIT&quot;,&quot;OperationName&quot;:&quot;Literal&quot;,&quot;OperationValue&quot;:&quot;123-&quot;,&quot;QuantifierFirstValue&quot;:&quot;1&quot;,&quot;QuantifierID&quot;:&quot;EXT&quot;,&quot;QuantifierName&quot;:&quot;Exactly&quot;,&quot;QuantifierSecondValue&quot;:null}]" Pattern="[in_Pattern]" RegexOption="ExplicitCapture" Result="[out_patternFound]" />
+          <If Condition="[out_patternFound=False]" sap:VirtualizedContainerService.HintSize="451.2,1332" sap2010:WorkflowViewState.IdRef="If_5">
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,1112.8" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Warn" Message="[&quot;The OCR method is being used&quot;]" />
+                <ui:ReadPDFWithOCR DegreeOfParallelism="-1" DisplayName="Read PDF With OCR" FileName="[in_FileName]" sap:VirtualizedContainerService.HintSize="416,189.6" sap2010:WorkflowViewState.IdRef="ReadPDFWithOCR_2" ImageDpi="270" Range="All" Text="[out_PDFText]">
+                  <ui:ReadPDFWithOCR.OCREngine>
+                    <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                      <ActivityFunc.Argument>
+                        <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                      </ActivityFunc.Argument>
+                      <ui:GoogleOCR AllowedCharacters="{x:Null}" DeniedCharacters="{x:Null}" FilterRegion="{x:Null}" Invert="{x:Null}" Output="{x:Null}" PredictionId="{x:Null}" ComputeSkewAngle="False" DisplayName="Tesseract OCR" ExtractWords="False" sap:VirtualizedContainerService.HintSize="300,24.8" sap2010:WorkflowViewState.IdRef="GoogleOCR_2" Image="[Image]" Language="el" Profile="Scan" Scale="[in_OCRScale]" Text="[out_PDFText]" />
+                    </ActivityFunc>
+                  </ui:ReadPDFWithOCR.OCREngine>
+                </ui:ReadPDFWithOCR>
+                <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Trace" Message="[out_PDFText]" />
+                <Assign DisplayName="Keep the first 350 characters of the string" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_PDFText]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[out_PDFText.Substring(1,350)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:IsMatch BuilderPattern="123-" DisplayName="Is Match" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="IsMatch_4" Input="[out_PDFText]" IsBuilderTabModified="True" Model="[{&quot;Index&quot;:0,&quot;OperationID&quot;:&quot;LIT&quot;,&quot;OperationName&quot;:&quot;Literal&quot;,&quot;OperationValue&quot;:&quot;123-&quot;,&quot;QuantifierFirstValue&quot;:&quot;1&quot;,&quot;QuantifierID&quot;:&quot;EXT&quot;,&quot;QuantifierName&quot;:&quot;Exactly&quot;,&quot;QuantifierSecondValue&quot;:null}]" Pattern="[in_Pattern]" RegexOption="ExplicitCapture" Result="[out_patternFound]" />
+                <ui:LogMessage DisplayName="Log Message - OCR Detection" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Trace" Message="[&quot;The OCR detection is &quot; + Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5) + &quot; and the pattern recognition is &quot; + out_PatternFound.ToString]" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484.8,303.2" sap2010:WorkflowViewState.IdRef="Sequence_15">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_5">
+          <Assign sap2010:Annotation.AnnotationText="It has been noted that in case the length of the string is less than 350 characters then the type of the document is wrong. So it is out_PatternFound is set to False." DisplayName="Assign Pattern Not Found" sap:VirtualizedContainerService.HintSize="451.2,243.2" sap2010:WorkflowViewState.IdRef="Assign_6">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Boolean">[out_PatternFound]</OutArgument>
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:Boolean">False</InArgument>
             </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
           </Assign>
-        </Sequence>
-      </If.Then>
-      <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_13">
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
         </Sequence>
       </If.Else>
-    </If>
-    <If Condition="[out_patternFound=False]" sap:VirtualizedContainerService.HintSize="451.2,1262.4" sap2010:WorkflowViewState.IdRef="If_1">
-      <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,1112.8" sap2010:WorkflowViewState.IdRef="Sequence_6">
-          <sap:WorkflowViewStateService.ViewState>
-            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-            </scg:Dictionary>
-          </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[&quot;The OCR method is being used&quot;]" />
-          <ui:ReadPDFWithOCR DegreeOfParallelism="-1" DisplayName="Read PDF With OCR" FileName="[in_FileName]" sap:VirtualizedContainerService.HintSize="416,189.6" sap2010:WorkflowViewState.IdRef="ReadPDFWithOCR_1" ImageDpi="270" Range="All" Text="[out_PDFText]">
-            <ui:ReadPDFWithOCR.OCREngine>
-              <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
-                <ActivityFunc.Argument>
-                  <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
-                </ActivityFunc.Argument>
-                <ui:GoogleOCR AllowedCharacters="{x:Null}" DeniedCharacters="{x:Null}" FilterRegion="{x:Null}" Invert="{x:Null}" Output="{x:Null}" PredictionId="{x:Null}" ComputeSkewAngle="False" DisplayName="Tesseract OCR" ExtractWords="False" sap:VirtualizedContainerService.HintSize="300,24.8" sap2010:WorkflowViewState.IdRef="GoogleOCR_1" Image="[Image]" Language="el" Profile="Scan" Scale="[in_OCRScale]" Text="[out_PDFText]" />
-              </ActivityFunc>
-            </ui:ReadPDFWithOCR.OCREngine>
-          </ui:ReadPDFWithOCR>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Trace" Message="[out_PDFText]" />
-          <Assign DisplayName="Keep the first 350 characters of the string" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
-            <Assign.To>
-              <OutArgument x:TypeArguments="x:String">[out_PDFText]</OutArgument>
-            </Assign.To>
-            <Assign.Value>
-              <InArgument x:TypeArguments="x:String">[out_PDFText.Substring(1,350)]</InArgument>
-            </Assign.Value>
-          </Assign>
-          <ui:IsMatch BuilderPattern="123-" DisplayName="Is Match" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="IsMatch_2" Input="[out_PDFText]" IsBuilderTabModified="True" Model="[{&quot;Index&quot;:0,&quot;OperationID&quot;:&quot;LIT&quot;,&quot;OperationName&quot;:&quot;Literal&quot;,&quot;OperationValue&quot;:&quot;123-&quot;,&quot;QuantifierFirstValue&quot;:&quot;1&quot;,&quot;QuantifierID&quot;:&quot;EXT&quot;,&quot;QuantifierName&quot;:&quot;Exactly&quot;,&quot;QuantifierSecondValue&quot;:null}]" Pattern="[in_Pattern]" RegexOption="ExplicitCapture" Result="[out_patternFound]" />
-          <ui:LogMessage DisplayName="Log Message - OCR Detection" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Trace" Message="[&quot;The OCR detection is &quot; + Out_PDFText.Substring(out_PDFText.ToString.LastIndexOf(&quot;123-&quot;)+4,5) + &quot; and the pattern recognition is &quot; + out_PatternFound.ToString]" />
-        </Sequence>
-      </If.Then>
     </If>
   </Sequence>
 </Activity>

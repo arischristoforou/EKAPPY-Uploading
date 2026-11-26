@@ -1,0 +1,15 @@
+Release Date: 26/11/2026
+Version 1.0.5
+
+Updates
+-----------
+1. PDF OCR failure improvement
+2. Process only the *.pdf files
+3. Ignore the handwritten scanned files
+4. Reload the EKAPYY pending page in case of loading failure
+5. The Tesseract_OCR_Scale_Parameter has been set as Orchestrator Configurable Parameter
+
+What To Remove (next release)
+-----------------------------------------
+In case that all the updates are working properly, then remove:
+1. Updload File to ΕΚΑΠΥ - Copy (1).xaml

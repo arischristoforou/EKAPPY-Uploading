@@ -108,7 +108,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Get a transaction item from the io_dt_TransactionData argument. &#xA;&#xA;The first time the workflow is executed, then the io_dt_TransactionData DataTable is created, containing two columns. The first column is the filename. The second column is the type of the document. The value of this field can be either &quot;Δελτίο Παραγγελίας&quot; or &quot;Πρακτικό Παραλαβής&quot;. The user has loaded the files to the in_Config(&quot;FolderPath&quot;).ToString\&quot;Document Type&quot; (either ΕΚΑΠΥ Δελτία Παραγγελίας\ or ΕΚΑΠΥ Πρακτικά Παραλαβής\). The automation renames the filenames according to the corresponding order number of each document and moves it to the FolderUploadingPath&#xA;&#xA;&#xA;If there are no transaction items remaining, out_TransactionItem is set to Nothing, which leads to the End Process state. " DisplayName="Get Transaction Data" sap:VirtualizedContainerService.HintSize="722,4322.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Get a transaction item from the io_dt_TransactionData argument. &#xA;&#xA;The first time the workflow is executed, then the io_dt_TransactionData DataTable is created, containing two columns. The first column is the filename. The second column is the type of the document. The value of this field can be either &quot;Δελτίο Παραγγελίας&quot; or &quot;Πρακτικό Παραλαβής&quot;. The user has loaded the files to the in_Config(&quot;FolderPath&quot;).ToString\&quot;Document Type&quot; (either ΕΚΑΠΥ Δελτία Παραγγελίας\ or ΕΚΑΠΥ Πρακτικά Παραλαβής\). The automation renames the filenames according to the corresponding order number of each document and moves it to the FolderUploadingPath&#xA;&#xA;&#xA;If there are no transaction items remaining, out_TransactionItem is set to Nothing, which leads to the End Process state. " DisplayName="Get Transaction Data" sap:VirtualizedContainerService.HintSize="700.4000000000001,4402.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -116,12 +116,12 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message Get Transaction Item" sap:VirtualizedContainerService.HintSize="526.4,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Get the transaction item&quot;]" />
-    <ui:RetryScope DisplayName="Retry Get transaction item" sap:VirtualizedContainerService.HintSize="526.4,2522.4" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="[Cint(in_Config(&quot;RetryNumberGetTransactionItem&quot;))]">
+    <ui:RetryScope DisplayName="Retry Get transaction item" sap:VirtualizedContainerService.HintSize="526.4,2602.4" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="[Cint(in_Config(&quot;RetryNumberGetTransactionItem&quot;))]">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
-          <TryCatch DisplayName="Try Catch Get transaction item" sap:VirtualizedContainerService.HintSize="500.8,2245.6" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+          <TryCatch DisplayName="Try Catch Get transaction item" sap:VirtualizedContainerService.HintSize="500.8,2325.6" sap2010:WorkflowViewState.IdRef="TryCatch_2">
             <TryCatch.Try>
-              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="499.2,1764.8" sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="499.2,1914.4" sap2010:WorkflowViewState.IdRef="Sequence_9">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="x:String" Name="FolderPath" />
                 </Sequence.Variables>
@@ -130,9 +130,9 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <If Condition="[io_dt_TransactionData is Nothing]" DisplayName="If - First Execution" sap:VirtualizedContainerService.HintSize="465.6,1704.8" sap2010:WorkflowViewState.IdRef="If_2">
+                <If Condition="[io_dt_TransactionData is Nothing]" DisplayName="If - First Execution" sap:VirtualizedContainerService.HintSize="465.6,1854.4" sap2010:WorkflowViewState.IdRef="If_2">
                   <If.Then>
-                    <Sequence DisplayName="Rename and move the scanned files to the uploading directories" sap:VirtualizedContainerService.HintSize="464,1485.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <Sequence DisplayName="Rename and move the scanned files to the uploading directories" sap:VirtualizedContainerService.HintSize="464,1603.2" sap2010:WorkflowViewState.IdRef="Sequence_10">
                       <Sequence.Variables>
                         <Variable x:TypeArguments="x:Double" Name="OCRScale" />
                         <Variable x:TypeArguments="x:String" Name="FolderUploadingPath" />
@@ -187,6 +187,7 @@
                           </scg:List>
                         </ui:MultipleAssign.AssignOperations>
                       </ui:MultipleAssign>
+                      <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:04" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="430.4,117.6" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[OCRScale.ToString + &quot; ocr scale parameter&quot;]" />
                       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Rename PDF Files from the &quot;Δελτία Παραλαβής&quot; Folder" sap:VirtualizedContainerService.HintSize="430.4,145.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="WorkFlows EKAPY Uploading\Rename PDF Files from a Folder.xaml">
                         <ui:InvokeWorkflowFile.Arguments>
                           <InArgument x:TypeArguments="x:Double" x:Key="in_OCRScale">[OCRScale]</InArgument>
@@ -235,21 +236,11 @@
                       </ui:MultipleAssign>
                       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Rename PDF Files from the &quot;Πρωτόκολλα Παραλαβής&quot; Folder" sap:VirtualizedContainerService.HintSize="430.4,145.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="WorkFlows EKAPY Uploading\Rename PDF Files from a Folder.xaml">
                         <ui:InvokeWorkflowFile.Arguments>
-                          <InArgument x:TypeArguments="x:Double" x:Key="in_OCRScale">
-                            <VisualBasicValue x:TypeArguments="x:Double" ExpressionText="OCRScale" />
-                          </InArgument>
-                          <InArgument x:TypeArguments="x:String" x:Key="in_Pattern">
-                            <Literal x:TypeArguments="x:String">123-</Literal>
-                          </InArgument>
-                          <InArgument x:TypeArguments="x:String" x:Key="in_FolderUploadingPath">
-                            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="FolderUploadingPath" />
-                          </InArgument>
-                          <InArgument x:TypeArguments="x:String" x:Key="in_FolderPath">
-                            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="FolderPath" />
-                          </InArgument>
-                          <InArgument x:TypeArguments="x:String" x:Key="in_FolderRejectedPath">
-                            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="FolderRejectedPath" />
-                          </InArgument>
+                          <InArgument x:TypeArguments="x:Double" x:Key="in_OCRScale">[OCRScale]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_Pattern">123-</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_FolderUploadingPath">[FolderUploadingPath]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_FolderPath">[FolderPath]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_FolderRejectedPath">[FolderRejectedPath]</InArgument>
                         </ui:InvokeWorkflowFile.Arguments>
                       </ui:InvokeWorkflowFile>
                       <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Load the &quot;Πρωτόκολλα Παραλαβής&quot; on DataTable " sap:VirtualizedContainerService.HintSize="430.4,145.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="WorkFlows EKAPY Uploading\Load the DataTable.xaml">
