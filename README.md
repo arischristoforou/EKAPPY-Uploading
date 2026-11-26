@@ -1,3 +1,11 @@
+Updates
+-----------
+1. PDF OCR failure improvement
+2. Process only the *.pdf files
+3. Ignore the handwritten scanned files
+4. Reload the EKAPYY pending page in case of loading failure
+5. The Tesseract_OCR_Scale_Parameter has been set as Orchestrator Configurable Parameter
+
 ### Documentation is included in the Documentation folder ###
 
 [REFrameWork Documentation](https://github.com/UiPath/ReFrameWork/blob/master/Documentation/REFramework%20documentation.pdf)
